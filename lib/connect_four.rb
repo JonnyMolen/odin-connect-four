@@ -131,4 +131,36 @@ class Game
     gets.to_i 
   end
 
+  #play
+  def play
+    loop do
+      #display board
+      @board.display
+      #get move
+      move = get_move
+      #if move invalid, print exception error
+      unless valid_move?(move)
+        puts "Please enter an open column 1-7: "
+        next
+      end
+      #place marker and subtract by one
+      @board.drop_piece(move - 1, @current_player.marker)
+
+      #end game (win)
+      if @board.win?(@current_player.marker)
+        @board.display
+        puts "#{@current_player.name} has won! Game Over!"
+        break
+      end
+      
+      #end game (tie)
+      if @board.full?
+        @board.display
+        puts "Tie! No Winner."
+        break
+      end
+
+      switch_player
+      end
+  end
 end
