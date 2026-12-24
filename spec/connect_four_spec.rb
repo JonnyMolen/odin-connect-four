@@ -43,4 +43,12 @@ describe Board do
   expect(board.column_full?(1)).to eq(true)
   end
 
+  #horizontal win
+  it "says 4 in a row sideways is a win" do
+  board = Board.new
+  # drop an "x" in 4 columns that are side by side
+  4.times{ |column| board.drop_piece(column,"x")}
+  expect(board.win?("x")).to eq(true)
+  end
+  
 end

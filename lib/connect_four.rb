@@ -30,4 +30,16 @@ class Board
     def column_full?(column)
       @board[0][column] != " "
     end
+
+    def row_win?(marker)
+    @board.any? do |row|
+    row.each_cons(4).any? do |four|
+      four.all? { |square| square == marker }
+        end
+      end
+    end
+
+    def win?(marker)
+      row_win?(marker)
+    end
 end
