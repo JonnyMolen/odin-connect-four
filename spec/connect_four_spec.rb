@@ -29,4 +29,18 @@ describe Board do
     board.drop_piece(1, "o")
     expect(board.square(4,1)).to eq("o")
   end
+
+  #empty test
+  it "says column is empty" do
+    board = Board.new
+    expect(board.column_full?(1)).to eq(false)
+  end
+
+  #full test
+  it "says column is full" do
+  board = Board.new
+  6.times{board.drop_piece(1, "x")}
+  expect(board.column_full?(1)).to eq(true)
+  end
+
 end

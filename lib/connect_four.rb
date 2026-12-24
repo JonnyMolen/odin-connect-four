@@ -26,4 +26,8 @@ class Board
     def square(row, column)
       @board[row][column]
     end
+
+    def column_full?(column)
+      @board[0][column] != " "
+    end
 end
