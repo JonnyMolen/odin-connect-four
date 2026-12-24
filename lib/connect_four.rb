@@ -13,4 +13,8 @@ class Board
     def rows
       @board.length
     end
+
+    def columns
+      @board[1].length
+    end
 end
