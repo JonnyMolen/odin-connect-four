@@ -87,3 +87,41 @@ class Board
       row_win?(marker) || column_win?(marker) || diagonal_win?(marker) || diagonal_win_down?(marker)
     end
 end
+
+
+# Player class
+class Player
+  attr_reader :name, :marker
+
+  def initialize(name, marker)
+      @name = name
+      @marker = marker
+  end
+end
+
+#Game Class
+class Game
+  attr_reader :current_player
+
+  #initialize
+  def initialize
+    @board = Board.new
+    @player1 = Player.new("Player 1", "x")
+    @player2 = Player.new("Player 2", "o")
+    @current_player = @player1
+  end
+
+  #switch player
+  def switch_player
+    if @current_player == @player1
+      @current_player = @player2
+    else
+      @current_player = @player1
+    end
+  end
+
+  #valid move
+  def valid_move?(column)
+    column.between?(0, 6)
+  end
+end

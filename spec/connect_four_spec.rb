@@ -124,3 +124,29 @@ describe Board do
     end
   end
 end
+
+describe Game do
+  it "starts with player 1" do
+    game = Game.new
+    expect(game.current_player.name).to eq("Player 1")
+  end
+
+  it "switches to player 2" do
+    game = Game.new
+    game.switch_player                
+    expect(game.current_player.name).to eq("Player 2")
+  end
+
+  it "accepts a column from 1 to 7" do
+  game = Game.new
+  expect(game.valid_move?(3)).to eq(true)
+  end
+
+  it "rejects a column that is not on the board" do
+    game = Game.new
+    expect(game.valid_move?(8)).to eq(false)
+  end
+
+
+end
+
