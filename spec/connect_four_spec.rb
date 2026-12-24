@@ -65,15 +65,12 @@ describe Board do
 
     # column 0
     board.drop_piece(0, "x")
-
     # column 1
     board.drop_piece(1, "o")
     board.drop_piece(1, "x")
-
     # column 2
     2.times { board.drop_piece(2, "o") }
     board.drop_piece(2, "x")
-
     # column 3
     3.times { board.drop_piece(3, "o") }
     board.drop_piece(3, "x")
@@ -90,13 +87,40 @@ describe Board do
 
     2.times { board.drop_piece(1, "o") }
     board.drop_piece(1, "x")
-
     board.drop_piece(2, "o")
     board.drop_piece(2, "x")
-
     board.drop_piece(3, "x")
 
     expect(board.win?("x")).to eq(true)
   end
-  
+
+  #no win (3 in a row)
+  it "says 3 in a row sideways is not a win" do
+  board = Board.new
+  # drop an "x" in 3 columns that are side by side
+  3.times{ |column| board.drop_piece(column,"x")}
+  expect(board.win?("x")).to eq(false)
+  end
+
+  #no win (gap)
+  it "says 4 with a gap is not a win" do
+  board = Board.new
+  # drop an "x" in 4 columns that are side by side
+  3.times{ |column| board.drop_piece(column,"x")}
+  board.drop_piece(4, "x")
+  expect(board.win?("x")).to eq(false)
+  end
+
+  #tie
+  it "says a board is not full" do
+  board = Board.new
+  expect(board.full?).to eq(false)
+  end
+
+  it "says a board with every square filled is full" do
+    board = Board.new
+    7.times do |column|
+      6.times { board.drop_piece(column, "x") }
+    end
+  end
 end

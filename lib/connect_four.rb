@@ -78,6 +78,11 @@ class Board
       end
     end
 
+    #tie check
+    def full?
+        @board.flatten.all? { |square| square != " "}
+    end
+
     def win?(marker)
       row_win?(marker) || column_win?(marker) || diagonal_win?(marker) || diagonal_win_down?(marker)
     end
