@@ -55,7 +55,30 @@ describe Board do
   it "says 4 in a row on top of each other is a win" do
   board = Board.new
   # drop an "x" in 4 columns that are on top of each other
-  4.times{ |row| board.drop_piece(1,"x")}
+  4.times{ board.drop_piece(1,"x")}
   expect(board.win?("x")).to eq(true)
   end
+
+  #diagonal win
+  it "says 4 in a row diagonally is a win" do
+    board = Board.new
+
+    # column 0
+    board.drop_piece(0, "x")
+
+    # column 1
+    board.drop_piece(1, "o")
+    board.drop_piece(1, "x")
+
+    # column 2
+    2.times { board.drop_piece(2, "o") }
+    board.drop_piece(2, "x")
+
+    # column 3
+    3.times { board.drop_piece(3, "o") }
+    board.drop_piece(3, "x")
+
+    expect(board.win?("x")).to eq(true)
+  end
+  
 end
