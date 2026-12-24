@@ -101,7 +101,7 @@ end
 
 #Game Class
 class Game
-  attr_reader :current_player
+  attr_reader :current_player, :board
 
   #initialize
   def initialize
@@ -122,6 +122,7 @@ class Game
 
   #valid move
   def valid_move?(column)
-    column.between?(0, 6)
+    column.between?(1, 7) && !@board.column_full?(column - 1)
   end
+
 end

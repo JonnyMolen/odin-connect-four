@@ -138,13 +138,19 @@ describe Game do
   end
 
   it "accepts a column from 1 to 7" do
-  game = Game.new
-  expect(game.valid_move?(3)).to eq(true)
+    game = Game.new
+    expect(game.valid_move?(3)).to eq(true)
   end
 
   it "rejects a column that is not on the board" do
     game = Game.new
     expect(game.valid_move?(8)).to eq(false)
+  end
+
+  it "rejects a column that is full" do
+    game = Game.new
+    6.times { game.board.drop_piece(0, "x") }
+    expect(game.valid_move?(1)).to eq(false)
   end
 
 
