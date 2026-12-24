@@ -1,0 +1,16 @@
+#Build a connect four game with TDD
+
+# Board Class
+class Board
+      #initialize board
+    def initialize
+      #creates board
+      @board = Array.new(6) {
+        Array.new(7, " ") 
+        }
+    end
+
+    def rows
+      @board.length
+    end
+end
