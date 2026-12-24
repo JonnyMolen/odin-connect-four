@@ -17,4 +17,12 @@ class Board
     def columns
       @board[1].length
     end
+
+    def drop_piece(column, marker)
+      @board[5][column] = marker
+    end
+
+    def square(row, column)
+      @board[5][column]
+    end
 end

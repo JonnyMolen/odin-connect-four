@@ -1,16 +1,25 @@
 require_relative "../lib/connect_four"
 
 describe Board do
+  #6 rows test
   it "has 6 rows" do
     # make a new board
     board = Board.new     
     expect(board.rows).to eq(6) # how many rows? / what should it be?
   end
 
+  #7 columns test
   it "has 7 columns" do
     #make a new board
     board = Board.new
     expect(board.columns).to eq(7)
   end
-  
+
+  #gravity test
+  it "drops a piece at the bottom of an empty column" do
+  board = Board.new
+  board.drop_piece(1,"x")
+  expect(board.square(5, 1)).to eq("x")
+  end
+
 end
