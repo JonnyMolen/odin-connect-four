@@ -59,8 +59,8 @@ describe Board do
   expect(board.win?("x")).to eq(true)
   end
 
-  #diagonal win
-  it "says 4 in a row diagonally is a win" do
+  #diagonal win (going up)
+  it "says 4 in a row diagonally going up is a win" do
     board = Board.new
 
     # column 0
@@ -76,6 +76,24 @@ describe Board do
 
     # column 3
     3.times { board.drop_piece(3, "o") }
+    board.drop_piece(3, "x")
+
+    expect(board.win?("x")).to eq(true)
+  end
+
+  #diagonal win (going down to the right)
+  it "says 4 in a row diagonally down is a win" do
+    board = Board.new
+
+    3.times { board.drop_piece(0, "o") }
+    board.drop_piece(0, "x")
+
+    2.times { board.drop_piece(1, "o") }
+    board.drop_piece(1, "x")
+
+    board.drop_piece(2, "o")
+    board.drop_piece(2, "x")
+
     board.drop_piece(3, "x")
 
     expect(board.win?("x")).to eq(true)
