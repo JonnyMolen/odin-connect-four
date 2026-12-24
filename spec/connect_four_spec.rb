@@ -22,4 +22,11 @@ describe Board do
   expect(board.square(5, 1)).to eq("x")
   end
 
+  #stacking test
+  it "drops a piece on top of another piece" do
+    board = Board.new
+    board.drop_piece(1,"x")
+    board.drop_piece(1, "o")
+    expect(board.square(4,1)).to eq("o")
+  end
 end

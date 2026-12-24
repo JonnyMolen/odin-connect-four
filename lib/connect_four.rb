@@ -19,10 +19,11 @@ class Board
     end
 
     def drop_piece(column, marker)
-      @board[5][column] = marker
+      row = [5, 4, 3, 2, 1, 0].find { |r| @board[r][column] == " "}
+      @board[row][column] = marker
     end
 
     def square(row, column)
-      @board[5][column]
+      @board[row][column]
     end
 end
