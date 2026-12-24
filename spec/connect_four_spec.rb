@@ -153,6 +153,12 @@ describe Game do
     expect(game.valid_move?(1)).to eq(false)
   end
 
+  it "turns what the player types into a number" do
+    game = Game.new
+    allow(game).to receive(:puts)                       # keep it quiet
+    allow(game).to receive(:gets).and_return("3\n")     # pretend they typed 3
+    expect(game.get_move).to eq(3)
+  end
 
 end
 

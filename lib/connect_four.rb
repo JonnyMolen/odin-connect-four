@@ -125,4 +125,10 @@ class Game
     column.between?(1, 7) && !@board.column_full?(column - 1)
   end
 
+  #get player move
+  def get_move
+    puts "#{@current_player.name} (#{@current_player.marker}) enter row column (ex: 1 2): "
+    gets.to_i 
+  end
+
 end
