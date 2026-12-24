@@ -39,7 +39,15 @@ class Board
       end
     end
 
+    def column_win?(marker)
+    @board.transpose.any? do |row|
+    row.each_cons(4).any? do |four|
+      four.all? { |square| square == marker }
+        end
+      end
+    end
+
     def win?(marker)
-      row_win?(marker)
+      row_win?(marker) || column_win?(marker)
     end
 end
