@@ -10,6 +10,14 @@ class Board
         }
     end
 
+    #display board
+    def display
+      @board.each do |row|
+        puts row.join(" | ")
+      end
+      puts (1..7).to_a.join("   ")
+    end
+
     def rows
       @board.length
     end
@@ -127,7 +135,7 @@ class Game
 
   #get player move
   def get_move
-    puts "#{@current_player.name} (#{@current_player.marker}) enter row column (ex: 1 2): "
+    puts "#{@current_player.name} (#{@current_player.marker}) enter column 1-7: "
     gets.to_i 
   end
 
